@@ -10,7 +10,7 @@ agmk sorts target agents into four tiers:
 
 - **Native (no build step):** Claude Code, GitHub Copilot, OpenAI Codex. They read `.claude-plugin/marketplace.json` as is. Push the repo and it installs. Codex ignores the catalog's `github` sources; `agmk build --target codex` writes `.agents/plugins/marketplace.json`, which lists them as git URLs and which Codex then reads first.
 - **Generated registry (`agmk build`):** Cursor (`.cursor-plugin/marketplace.json`). agmk derives this committed registry from the canonical catalog; consumers add the repo as a Team Marketplace or clone it into `~/.cursor/plugins/local`.
-- **Portable plugins (Agent Plugins 1.0):** VS Code, Kiro, Antigravity CLI. No registry: they install plugins that follow the Agent Plugins standard (root `plugin.json`, `skills/`, `mcp.json`). agmk's `skill` and `mcp` templates produce them next to the Claude Code files; plugins with commands, agents or hooks are not portable. `agmk validate` checks them offline against the Agent Plugins 1.0.0 schemas, the rules beyond the schemas (MCP commands, paths, URLs, no secrets) and the Agent Skills specification. Per agent-plugins.org, Cursor, GitHub Copilot and Codex load Agent Plugins too.
+- **Portable plugins (Agent Plugins 1.0.0):** VS Code, Kiro, Antigravity CLI. No registry: they install plugins that follow the Agent Plugins standard (root `plugin.json`, `skills/`, `mcp.json`). agmk's `skill` and `mcp` templates produce them next to the Claude Code files; plugins with commands, agents or hooks are not portable. `agmk validate` checks them offline against the Agent Plugins 1.0.0 schemas, the rules beyond the schemas (MCP commands, paths, URLs, no secrets) and the Agent Skills specification. Per agent-plugins.org, Cursor, GitHub Copilot and Codex load Agent Plugins too.
 - **Intent only:** OpenCode, Windsurf. Accepted by `--agents` and recorded in `agmk.json`, but nothing is generated: they have no marketplace or registry concept and read local file trees only. Gemini CLI is replaced by Antigravity (`gemini` is a deprecated alias).
 
 ## Commands
@@ -26,7 +26,7 @@ agmk's own settings (plugin root, target agents) live in `agmk.json`, not in the
 - [Documentation](https://agent-marketplace-kit.gitbook.io/agmk-docs): full guides and command reference
 - [Target agents reference](https://agent-marketplace-kit.gitbook.io/agmk-docs/reference/target-agents): tiers, agent ids, per-agent install commands
 - [agmk repair](https://agent-marketplace-kit.gitbook.io/agmk-docs/commands/repair): the repair rules R01–R17 and their guarantees
-- [Portable plugins](https://agent-marketplace-kit.gitbook.io/agmk-docs/guides/portable-plugins): what agmk generates for Agent Plugins 1.0
+- [Portable plugins](https://agent-marketplace-kit.gitbook.io/agmk-docs/guides/portable-plugins): what agmk generates for Agent Plugins 1.0.0
 - [Source](https://github.com/AGent-marketplace-KIT/cli): repository and README
 - [npm package](https://www.npmjs.com/package/@agmkit/cli): releases
 - [Changelog](https://github.com/AGent-marketplace-KIT/cli/blob/main/CHANGELOG.md)
