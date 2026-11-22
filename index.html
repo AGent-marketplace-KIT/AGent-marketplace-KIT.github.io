@@ -48,11 +48,11 @@
 		"@type": "SoftwareApplication",
 		"name": "agmk",
 		"alternateName": "AGent Marketplace Kit",
-		"description": "CLI to scaffold and manage plugin marketplaces for AI coding agents (Claude Code, GitHub Copilot, OpenAI Codex, Cursor), distributed via any Git host.",
+		"description": "CLI to scaffold, manage and repair plugin marketplaces for AI coding agents (Claude Code, GitHub Copilot, OpenAI Codex, Cursor, and the Agent Plugins clients VS Code, Kiro and Antigravity), distributed via any Git host.",
 		"url": "https://agent-marketplace-kit.github.io/",
 		"downloadUrl": "https://www.npmjs.com/package/@agmkit/cli",
 		"installUrl": "https://www.npmjs.com/package/@agmkit/cli",
-		"softwareVersion": "0.9.2",
+		"softwareVersion": "0.11.0",
 		"operatingSystem": "Windows, macOS, Linux",
 		"applicationCategory": "DeveloperApplication",
 		"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -75,27 +75,32 @@
 			{
 				"@type": "Question",
 				"name": "What is agmk?",
-				"acceptedAnswer": { "@type": "Answer", "text": "agmk is an open-source CLI (npm package) that scaffolds and manages plugin marketplaces for AI coding agents. Think ng for Angular, but for agent plugin marketplaces: init gives you a push-ready repository, and add, build, sync, bump and validate cover the whole life of the project afterwards." }
+				"acceptedAnswer": { "@type": "Answer", "text": "agmk is an open-source CLI (npm package) that scaffolds, manages and repairs plugin marketplaces for AI coding agents. Think ng for Angular, but for agent plugin marketplaces: init gives you a push-ready repository, and add, build, sync, bump, validate and repair cover the whole life of the project afterwards." }
 			},
 			{
 				"@type": "Question",
 				"name": "Which AI coding agents does agmk support?",
-				"acceptedAnswer": { "@type": "Answer", "text": "One repository serves Claude Code, GitHub Copilot, OpenAI Codex and Cursor. Claude Code and GitHub Copilot read the canonical catalog natively; for Codex and Cursor, agmk build generates their committed registries from the same catalog. Gemini, OpenCode, Windsurf and Kiro are accepted by --agents but recorded as intent only — no artifacts are generated, so a marketplace is not installable from these agents yet." }
+				"acceptedAnswer": { "@type": "Answer", "text": "One repository serves them in four tiers. Native: Claude Code, GitHub Copilot and OpenAI Codex read the canonical catalog (.claude-plugin/marketplace.json) as is. Generated registry: Cursor installs from a registry that agmk build derives from the same catalog. Portable plugins: VS Code, Kiro and Antigravity install plugins that follow the Agent Plugins 1.0 standard, which the skill and mcp templates produce. Intent only: OpenCode and Windsurf are recorded, but nothing is generated for them yet. Gemini CLI is replaced by Antigravity." }
 			},
 			{
 				"@type": "Question",
 				"name": "Do I need a build step?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Not for Claude Code or GitHub Copilot — they read .claude-plugin/marketplace.json as-is. For OpenAI Codex and Cursor, run agmk build once; after that, add, bump and sync keep the generated registries fresh automatically." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Not for Claude Code, GitHub Copilot or OpenAI Codex — they read .claude-plugin/marketplace.json as is (agmk build --target codex is useful only to list GitHub-hosted plugins, which Codex ignores in the Claude catalog). For Cursor, run agmk build once; after that, add, bump and sync keep the generated registry fresh automatically." }
 			},
 			{
 				"@type": "Question",
 				"name": "Can I distribute my marketplace outside GitHub?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Yes. agmk is forge-agnostic by design: distribute via GitHub, GitLab, Bitbucket, Gitea or any self-hosted Git forge with a plain git push. On github.com it uses the owner/repo shorthand; everywhere else it emits the git URL form, which every supported agent accepts." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Yes. agmk is forge-agnostic by design: distribute via GitHub, GitLab, Bitbucket, Gitea or any self-hosted Git forge with a plain git push. On github.com it uses the owner/repo shorthand; everywhere else it uses the git URL, and a git source in the team settings, which every supported agent accepts." }
 			},
 			{
 				"@type": "Question",
 				"name": "How do consumers install my plugins?",
-				"acceptedAnswer": { "@type": "Answer", "text": "With their agent's own command. Claude Code: /plugin marketplace add owner/repo then /plugin install name@marketplace. GitHub Copilot: copilot plugin marketplace add. OpenAI Codex: codex plugin marketplace add. Cursor: add the marketplace, then install the plugin by name." }
+				"acceptedAnswer": { "@type": "Answer", "text": "With their agent's own command. Claude Code: /plugin marketplace add owner/repo then /plugin install name@marketplace. GitHub Copilot: copilot plugin marketplace add, then copilot plugin install. OpenAI Codex: codex plugin marketplace add, then /plugins or codex plugin add name@marketplace. Cursor: add the repository as a Team Marketplace, or clone it into ~/.cursor/plugins/local. VS Code, Kiro and Antigravity: install a portable plugin from the client." }
+			},
+			{
+				"@type": "Question",
+				"name": "I created my marketplace with an older agmk. How do I upgrade it?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Run npx @agmkit/cli@latest repair to see what is wrong, then repair --apply and review the git diff. agmk repair fixes what agmk 0.10 and earlier generated wrong — invalid plugin.json files and frontmatters, non-executable hook scripts, a CI calling a package that does not exist, catalog keys that break Copilot — with deterministic rules, no network and no LLM." }
 			},
 			{
 				"@type": "Question",
@@ -167,10 +172,10 @@
 					<p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> AGent Marketplace Kit</p>
 					<h1>Ship a plugin marketplace for <span class="grad-text">every AI coding agent</span>.</h1>
 					<p class="hero-sub">
-						<strong>agmk</strong> scaffolds and manages plugin marketplaces for
+						<strong>agmk</strong> scaffolds, manages and repairs plugin marketplaces for
 						<strong>Claude Code</strong>, <strong>GitHub Copilot</strong>, <strong>OpenAI Codex</strong>
-						and <strong>Cursor</strong> — one canonical catalog, distributed through
-						<strong>any Git forge</strong> with a plain <code>git push</code>.
+						and <strong>Cursor</strong> — plus portable Agent Plugins for VS Code, Kiro and Antigravity —
+						from one canonical catalog, distributed through <strong>any Git forge</strong> with a plain <code>git push</code>.
 					</p>
 
 					<div class="install-box" role="group" aria-label="Install command">
@@ -290,6 +295,9 @@
 						<li>GitHub Copilot</li>
 						<li>OpenAI Codex</li>
 						<li>Cursor</li>
+						<li>VS Code</li>
+						<li>Kiro</li>
+						<li>Antigravity</li>
 					</ul>
 				</div>
 				<div class="strip-sep" aria-hidden="true"></div>
@@ -311,7 +319,7 @@
 			<div class="container">
 				<p class="kicker reveal">Why agmk</p>
 				<h2 class="reveal">Like <code>ng</code> for Angular — but for <span class="grad-text">agent plugin marketplaces</span></h2>
-				<p class="section-sub reveal"><code>init</code> gives you a push-ready repository; <code>add</code>, <code>build</code>, <code>sync</code>, <code>bump</code> and <code>validate</code> cover the whole life of the project afterwards.</p>
+				<p class="section-sub reveal"><code>init</code> gives you a push-ready repository; <code>add</code>, <code>build</code>, <code>sync</code>, <code>bump</code>, <code>validate</code> and <code>repair</code> cover the whole life of the project afterwards.</p>
 
 				<div class="cards">
 					<article class="card reveal">
@@ -324,7 +332,7 @@
 							<path class="draw-on-hover" d="M10.5 12.2 16 17m21.5-4.8L32 17M10.5 37.8 16 33m21.5 4.8L32 33" stroke="url(#g-brand)" stroke-width="2" stroke-linecap="round"/>
 						</svg>
 						<h3>Multi-agent</h3>
-						<p>One repository serves Claude Code, GitHub Copilot, OpenAI Codex and Cursor. The plugin content is shared across all of them.</p>
+						<p>One repository serves Claude Code, GitHub Copilot and OpenAI Codex natively, Cursor through a generated registry, and VS Code, Kiro and Antigravity through portable Agent Plugins. The plugin content is shared across all of them.</p>
 					</article>
 
 					<article class="card reveal">
@@ -355,7 +363,7 @@
 							<circle cx="24" cy="24" r="4" stroke="url(#g-brand)" stroke-width="2.2"/>
 						</svg>
 						<h3>Full lifecycle</h3>
-						<p><code>init</code> · <code>add</code> · <code>build</code> · <code>sync</code> · <code>bump</code> · <code>validate</code> · <code>list</code> — from first scaffold to versioned releases with changelogs.</p>
+						<p><code>init</code> · <code>add</code> · <code>build</code> · <code>sync</code> · <code>bump</code> · <code>validate</code> · <code>repair</code> · <code>list</code> — from first scaffold to versioned releases with changelogs, and repairs when something drifts.</p>
 					</article>
 
 					<article class="card reveal">
@@ -373,7 +381,7 @@
 							<path d="m17 24 5 5 9-10" stroke="url(#g-brand)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 						</svg>
 						<h3>CI-ready</h3>
-						<p>Generated GitHub Actions / GitLab CI out of the box, with <code>validate</code> and <code>build --check</code> gates that fail on drift.</p>
+						<p>Generated GitHub Actions / GitLab CI out of the box, pinned to the exact agmk version, with <code>repair --check</code> and <code>build --check</code> gates that fail on drift.</p>
 					</article>
 				</div>
 			</div>
@@ -384,11 +392,11 @@
 			<div class="container">
 				<p class="kicker reveal">How it works</p>
 				<h2 class="reveal">One canonical catalog → <span class="grad-text">every agent</span> → any forge</h2>
-				<p class="section-sub reveal">agmk always writes one canonical catalog plus your plugins. How each agent reads it falls into three groups: native, generated by <code>agmk build</code>, or not supported yet. New to this? Start with <a href="/what-is-a-plugin-marketplace/">what a plugin marketplace is</a>.</p>
+				<p class="section-sub reveal">agmk always writes one canonical catalog plus your plugins. How each agent reads it falls into four groups: native, generated by <code>agmk build</code>, portable plugins, or intent only. New to this? Start with <a href="/what-is-a-plugin-marketplace/">what a plugin marketplace is</a>.</p>
 
 				<div class="pipeline-wrap reveal">
 					<svg class="pipeline" viewBox="0 0 980 470" role="img" aria-labelledby="pipeline-title">
-						<title id="pipeline-title">Diagram: agmk commands write a canonical catalog. Claude Code and GitHub Copilot read it natively; agmk build generates registries for OpenAI Codex and Cursor. Everything ships with git push to any forge, where consumers install the plugins.</title>
+						<title id="pipeline-title">Diagram: agmk commands write a canonical catalog. Claude Code, GitHub Copilot and OpenAI Codex read it natively; agmk build generates the Cursor registry (and a Codex one for GitHub-hosted plugins). Everything ships with git push to any forge, where consumers install the plugins.</title>
 						<defs>
 							<linearGradient id="pipeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="470" x2="980" y2="0">
 								<stop offset="0" stop-color="#6366f1" />
@@ -441,11 +449,12 @@
 
 						<!-- Node: native -->
 						<g class="pipe-node pipe-node-native">
-							<rect x="568" y="64" width="194" height="88" rx="12" />
-							<circle cx="592" cy="92" r="4" fill="#22c55e" />
-							<text x="604" y="97" class="pipe-t-label">native · read as-is</text>
-							<text x="588" y="124" class="pipe-t-strong">Claude Code</text>
-							<text x="588" y="142" class="pipe-t-strong">GitHub Copilot</text>
+							<rect x="568" y="46" width="194" height="106" rx="12" />
+							<circle cx="592" cy="74" r="4" fill="#22c55e" />
+							<text x="604" y="79" class="pipe-t-label">native · read as is</text>
+							<text x="588" y="106" class="pipe-t-strong">Claude Code</text>
+							<text x="588" y="124" class="pipe-t-strong">GitHub Copilot</text>
+							<text x="588" y="142" class="pipe-t-strong">OpenAI Codex</text>
 						</g>
 
 						<!-- Node: generated -->
@@ -458,8 +467,8 @@
 								</g>
 							</g>
 							<text x="608" y="351" class="pipe-t-mono">agmk build</text>
-							<text x="588" y="378" class="pipe-t-strong">OpenAI Codex</text>
-							<text x="588" y="396" class="pipe-t-strong">Cursor</text>
+							<text x="588" y="378" class="pipe-t-strong">Cursor</text>
+							<text x="588" y="396" class="pipe-t-small">+ Codex, for GitHub sources</text>
 						</g>
 
 						<!-- Node: git push -->
@@ -480,17 +489,22 @@
 					<article class="duo-card reveal">
 						<span class="duo-dot duo-dot-green" aria-hidden="true"></span>
 						<h3>Native — no build step</h3>
-						<p><strong>Claude Code</strong> and <strong>GitHub Copilot</strong> read <code>.claude-plugin/marketplace.json</code> directly. Push the repo and it installs.</p>
+						<p><strong>Claude Code</strong>, <strong>GitHub Copilot</strong> and <strong>OpenAI Codex</strong> read <code>.claude-plugin/marketplace.json</code> directly. Push the repo and it installs.</p>
 					</article>
 					<article class="duo-card reveal">
 						<span class="duo-dot duo-dot-grad" aria-hidden="true"></span>
 						<h3>Generated — <code>agmk build</code></h3>
-						<p><strong>Codex</strong> and <strong>Cursor</strong> install from their own committed registry, derived from the same catalog. Run <code>build</code> once; <code>add</code> / <code>bump</code> / <code>sync</code> keep it fresh automatically.</p>
+						<p><strong>Cursor</strong> installs from its own committed registry, derived from the same catalog. Run <code>build</code> once; <code>add</code> / <code>bump</code> / <code>sync</code> keep it fresh automatically. For <strong>Codex</strong>, the build also lists the GitHub-hosted plugins it would otherwise ignore.</p>
+					</article>
+					<article class="duo-card reveal">
+						<span class="duo-dot duo-dot-green" aria-hidden="true"></span>
+						<h3>Portable — Agent Plugins 1.0</h3>
+						<p><strong>VS Code</strong>, <strong>Kiro</strong> and <strong>Antigravity</strong> install plugins that follow the <a href="https://github.com/agentplugins/agent-plugins-spec" target="_blank" rel="noopener">Agent Plugins</a> standard. The <code>skill</code> and <code>mcp</code> templates add a root <code>plugin.json</code> (and <code>mcp.json</code>) next to the Claude Code files.</p>
 					</article>
 					<article class="duo-card duo-card-muted reveal">
 						<span class="duo-dot duo-dot-amber" aria-hidden="true"></span>
-						<h3>Not supported yet</h3>
-						<p><strong>Gemini</strong>, <strong>OpenCode</strong>, <strong>Windsurf</strong> and <strong>Kiro</strong> can be passed to <code>--agents</code>, but nothing is generated for them — a marketplace is <strong>not installable</strong> from these agents today. They have no registry concept, so supporting them means a different distribution model, not just another generator.</p>
+						<h3>Intent only</h3>
+						<p><strong>OpenCode</strong> and <strong>Windsurf</strong> can be passed to <code>--agents</code>, but nothing is generated for them yet. They have no registry concept, so supporting them means a different distribution model, not just another generator.</p>
 					</article>
 				</div>
 			</div>
@@ -521,7 +535,7 @@
 					</div>
 				</div>
 
-				<p class="note reveal"><code>init</code> targets <strong>Claude Code</strong> and <strong>GitHub Copilot</strong> by default; add <code>--agents codex,cursor</code> to serve more. <code>--agents</code> also accepts <code>gemini</code>, <code>opencode</code>, <code>windsurf</code> and <code>kiro</code>, but those are recorded as intent only — nothing is generated and consumers cannot install from them yet.</p>
+				<p class="note reveal"><code>init</code> targets <strong>Claude Code</strong> and <strong>GitHub Copilot</strong> by default, and <strong>OpenAI Codex</strong> reads the same catalog; add <code>--agents cursor</code>, or <code>vscode</code>, <code>kiro</code> and <code>antigravity</code> for portable plugins, to serve more. <code>--agents</code> also accepts <code>opencode</code> and <code>windsurf</code>, but those are recorded as intent only — nothing is generated for them yet.</p>
 			</div>
 		</section>
 
@@ -529,7 +543,7 @@
 		<section id="commands" class="section section-alt">
 			<div class="container">
 				<p class="kicker reveal">Commands</p>
-				<h2 class="reveal">Seven commands, <span class="grad-text">the whole lifecycle</span></h2>
+				<h2 class="reveal">Eight commands, <span class="grad-text">the whole lifecycle</span></h2>
 
 				<div class="cmd-grid">
 					<article class="cmd reveal">
@@ -542,7 +556,7 @@
 					</article>
 					<article class="cmd reveal">
 						<h3><code>agmk build</code></h3>
-						<p>Generates the Codex and Cursor registries from the catalog. <code>--check</code> fails on drift — made for CI.</p>
+						<p>Generates the Cursor and Codex registries from the catalog entries, remote plugins included. <code>--check</code> fails on drift — made for CI.</p>
 					</article>
 					<article class="cmd reveal">
 						<h3><code>agmk sync</code></h3>
@@ -554,7 +568,11 @@
 					</article>
 					<article class="cmd reveal">
 						<h3><code>agmk validate</code></h3>
-						<p>Local checks plus delegation to <code>claude plugin validate</code> when available. Non-zero exit on error — CI-ready.</p>
+						<p>Offline checks — JSON, names, emails, Agent Plugins schemas, frontmatters, hook scripts — plus <code>claude plugin validate</code> when available. Non-zero exit on error — CI-ready.</p>
+					</article>
+					<article class="cmd reveal">
+						<h3><code>agmk repair</code></h3>
+						<p>Detects and fixes known problems with deterministic rules — no network, no LLM. Prints a plan; <code>--apply</code> writes the safe fixes, <code>--check</code> gates CI.</p>
 					</article>
 					<article class="cmd reveal">
 						<h3><code>agmk list</code></h3>
@@ -612,23 +630,27 @@
 				<div class="faq-list reveal">
 					<details>
 						<summary>What is agmk?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>agmk is an open-source CLI (npm package) that scaffolds and manages plugin marketplaces for AI coding agents. Think <code>ng</code> for Angular, but for agent plugin marketplaces: <code>init</code> gives you a push-ready repository, and <code>add</code>, <code>build</code>, <code>sync</code>, <code>bump</code> and <code>validate</code> cover the whole life of the project afterwards.</p>
+						<p>agmk is an open-source CLI (npm package) that scaffolds, manages and repairs plugin marketplaces for AI coding agents. Think <code>ng</code> for Angular, but for agent plugin marketplaces: <code>init</code> gives you a push-ready repository, and <code>add</code>, <code>build</code>, <code>sync</code>, <code>bump</code>, <code>validate</code> and <code>repair</code> cover the whole life of the project afterwards.</p>
 					</details>
 					<details>
 						<summary>Which AI coding agents does agmk support?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>One repository serves <strong>Claude Code</strong>, <strong>GitHub Copilot</strong>, <strong>OpenAI Codex</strong> and <strong>Cursor</strong>. Claude Code and GitHub Copilot read the canonical catalog natively; for Codex and Cursor, <code>agmk build</code> generates their committed registries from the same catalog. <strong>Gemini</strong>, <strong>OpenCode</strong>, <strong>Windsurf</strong> and <strong>Kiro</strong> are accepted by <code>--agents</code> but recorded as intent only — no artifacts are generated, so a marketplace is not installable from these agents yet.</p>
+						<p>One repository serves them in four tiers. <strong>Native:</strong> Claude Code, GitHub Copilot and OpenAI Codex read the canonical catalog as is. <strong>Generated registry:</strong> Cursor installs from a registry that <code>agmk build</code> derives from the same catalog. <strong>Portable plugins:</strong> VS Code, Kiro and Antigravity install plugins that follow the Agent Plugins 1.0 standard, which the <code>skill</code> and <code>mcp</code> templates produce. <strong>Intent only:</strong> OpenCode and Windsurf are recorded, but nothing is generated for them yet. Gemini CLI is replaced by Antigravity.</p>
 					</details>
 					<details>
 						<summary>Do I need a build step?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>Not for Claude Code or GitHub Copilot — they read <code>.claude-plugin/marketplace.json</code> as-is. For OpenAI Codex and Cursor, run <code>agmk build</code> once; after that, <code>add</code>, <code>bump</code> and <code>sync</code> keep the generated registries fresh automatically.</p>
+						<p>Not for Claude Code, GitHub Copilot or OpenAI Codex — they read <code>.claude-plugin/marketplace.json</code> as is (<code>agmk build --target codex</code> only helps to list GitHub-hosted plugins, which Codex ignores in the Claude catalog). For Cursor, run <code>agmk build</code> once; after that, <code>add</code>, <code>bump</code> and <code>sync</code> keep the generated registry fresh automatically.</p>
 					</details>
 					<details>
 						<summary>Can I distribute my marketplace outside GitHub?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>Yes. agmk is forge-agnostic by design: distribute via GitHub, GitLab, Bitbucket, Gitea or any self-hosted Git forge with a plain <code>git push</code>. On github.com it uses the <code>owner/repo</code> shorthand; everywhere else it emits the git URL form, which every supported agent accepts.</p>
+						<p>Yes. agmk is forge-agnostic by design: distribute via GitHub, GitLab, Bitbucket, Gitea or any self-hosted Git forge with a plain <code>git push</code>. On github.com it uses the <code>owner/repo</code> shorthand; everywhere else it uses the git URL, and a <code>git</code> source in the team settings, which every supported agent accepts.</p>
 					</details>
 					<details>
 						<summary>How do consumers install my plugins?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>With their agent's own command. Claude Code: <code>/plugin marketplace add owner/repo</code> then <code>/plugin install name@marketplace</code>. GitHub Copilot: <code>copilot plugin marketplace add</code>. OpenAI Codex: <code>codex plugin marketplace add</code>. Cursor: add the marketplace, then install the plugin by name.</p>
+						<p>With their agent's own command. Claude Code: <code>/plugin marketplace add owner/repo</code> then <code>/plugin install name@marketplace</code>. GitHub Copilot: <code>copilot plugin marketplace add</code>, then <code>copilot plugin install</code>. OpenAI Codex: <code>codex plugin marketplace add</code>, then <code>/plugins</code> or <code>codex plugin add name@marketplace</code>. Cursor: add the repository as a Team Marketplace, or clone it into <code>~/.cursor/plugins/local</code>. VS Code, Kiro and Antigravity: install a portable plugin from the client.</p>
+					</details>
+					<details>
+						<summary>I created my marketplace with an older agmk. How do I upgrade it?<span class="faq-chev" aria-hidden="true"></span></summary>
+						<p>Run <code>npx @agmkit/cli@latest repair</code> to see what is wrong, then <code>repair --apply</code> and review the <code>git diff</code>. <code>agmk repair</code> fixes what agmk 0.10 and earlier generated wrong — invalid <code>plugin.json</code> files and frontmatters, non-executable hook scripts, a CI calling a package that does not exist, catalog keys that break Copilot — with deterministic rules, no network and no LLM.</p>
 					</details>
 					<details>
 						<summary>Is agmk free?<span class="faq-chev" aria-hidden="true"></span></summary>

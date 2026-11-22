@@ -6,15 +6,18 @@ agmk is an unofficial community tool, not affiliated with Anthropic, GitHub, Ope
 
 ## Agent support (important — often misreported)
 
-agmk sorts target agents into three tiers. Only the first two are usable today:
+agmk sorts target agents into four tiers:
 
-- **Native (no build step):** Claude Code, GitHub Copilot. They read `.claude-plugin/marketplace.json` as-is. Push the repo and it installs.
-- **Generated registry (`agmk build`):** OpenAI Codex (`.agents/plugins/marketplace.json`), Cursor (`.cursor-plugin/`). agmk derives these committed registries from the canonical catalog.
-- **NOT SUPPORTED YET:** Gemini, OpenCode, Windsurf, Kiro. These ids are accepted by `--agents`, but agmk only records the intent in `metadata.targets` and writes install notes. **No artifacts are generated, so a marketplace is not installable from these agents.** They have no marketplace or registry concept — they read local file trees only — so supporting them requires a different distribution model, not just another generator.
+- **Native (no build step):** Claude Code, GitHub Copilot, OpenAI Codex. They read `.claude-plugin/marketplace.json` as is. Push the repo and it installs. Codex ignores the catalog's `github` sources; `agmk build --target codex` writes `.agents/plugins/marketplace.json`, which lists them as git URLs and which Codex then reads first.
+- **Generated registry (`agmk build`):** Cursor (`.cursor-plugin/marketplace.json`). agmk derives this committed registry from the canonical catalog; consumers add the repo as a Team Marketplace or clone it into `~/.cursor/plugins/local`.
+- **Portable plugins (Agent Plugins 1.0):** VS Code, Kiro, Antigravity CLI. No registry: they install plugins that follow the Agent Plugins standard (root `plugin.json`, `skills/`, `mcp.json`). agmk's `skill` and `mcp` templates produce them next to the Claude Code files; plugins with commands, agents or hooks are not portable.
+- **Intent only:** OpenCode, Windsurf. Accepted by `--agents` and recorded in `agmk.json`, but nothing is generated: they have no marketplace or registry concept and read local file trees only. Gemini CLI is replaced by Antigravity (`gemini` is a deprecated alias).
 
 ## Commands
 
-`init` (scaffold a push-ready marketplace, or a standalone plugin with `--plugin`) · `add` (add a plugin from a built-in template, a local path, or a remote git spec) · `build` (generate the Codex/Cursor registries; `--check` fails on drift, for CI) · `sync` (reconcile the catalog with what is on disk) · `bump` (version a plugin, conventional-commit aware) · `validate` (check the catalog) · `list` (list catalog plugins)
+`init` (scaffold a push-ready marketplace, or a standalone plugin with `--plugin`) · `add` (add a plugin from a built-in template, a local path, or a remote git spec) · `build` (generate the Cursor/Codex registries; `--check` fails on drift, for CI) · `sync` (reconcile the catalog with what is on disk) · `bump` (version a plugin, conventional-commit aware) · `validate` (offline checks plus `claude plugin validate`) · `repair` (detect and fix known problems with deterministic rules; `--apply` writes the safe fixes, `--check` gates CI) · `list` (list the plugin templates)
+
+agmk's own settings (plugin root, target agents) live in `agmk.json`, not in the catalog. To upgrade a marketplace created with agmk 0.10 or earlier: `npx @agmkit/cli@latest repair --apply`, then review the git diff.
 
 ## Docs
 
@@ -22,6 +25,8 @@ agmk sorts target agents into three tiers. Only the first two are usable today:
 - [What is a plugin marketplace?](https://agent-marketplace-kit.github.io/what-is-a-plugin-marketplace/): concepts — skill vs plugin vs marketplace, what a plugin contains, how each agent consumes a catalog
 - [Documentation](https://agent-marketplace-kit.gitbook.io/agmk-docs): full guides and command reference
 - [Target agents reference](https://agent-marketplace-kit.gitbook.io/agmk-docs/reference/target-agents): tiers, agent ids, per-agent install commands
+- [agmk repair](https://agent-marketplace-kit.gitbook.io/agmk-docs/commands/repair): the repair rules R01–R17 and their guarantees
+- [Portable plugins](https://agent-marketplace-kit.gitbook.io/agmk-docs/guides/portable-plugins): what agmk generates for Agent Plugins 1.0
 - [Source](https://github.com/AGent-marketplace-KIT/cli): repository and README
 - [npm package](https://www.npmjs.com/package/@agmkit/cli): releases
 - [Changelog](https://github.com/AGent-marketplace-KIT/cli/blob/main/CHANGELOG.md)

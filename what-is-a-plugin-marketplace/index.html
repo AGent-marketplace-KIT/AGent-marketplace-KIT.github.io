@@ -240,11 +240,13 @@
 				<p class="kicker">Consumption</p>
 				<h2>How agents read a marketplace</h2>
 
-				<p>Here is the part the ecosystem has not settled yet, and the reason building a marketplace is more annoying than it should be: <strong>there is no shared standard</strong>. Agents fall into three groups.</p>
+				<p>Here is the part the ecosystem has not settled yet, and the reason building a marketplace is more annoying than it should be: <strong>there is no single standard yet</strong> (the vendor-neutral <a href="https://github.com/agentplugins/agent-plugins-spec" target="_blank" rel="noopener">Agent Plugins</a> format is emerging). Agents fall into four groups.</p>
 
-				<p><strong>Some read a catalog natively.</strong> Claude Code and GitHub Copilot both read <code>.claude-plugin/marketplace.json</code> as it sits in your repository. A consumer runs <code>/plugin marketplace add owner/repo</code>, then <code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code>. Nothing to generate — push the repo and it installs.</p>
+				<p><strong>Some read a catalog natively.</strong> Claude Code, GitHub Copilot and OpenAI Codex read <code>.claude-plugin/marketplace.json</code> as it sits in your repository. A consumer runs <code>/plugin marketplace add owner/repo</code>, then <code>/plugin install &lt;name&gt;@&lt;marketplace&gt;</code>. Nothing to generate — push the repo and it installs.</p>
 
-				<p><strong>Some need their own registry.</strong> OpenAI Codex and Cursor look for a different file, in a different place, in a different shape — <code>.agents/plugins/marketplace.json</code> for Codex, <code>.cursor-plugin/</code> for Cursor. The plugin content is identical; only the index differs. So you commit a second (and third) registry describing the same plugins.</p>
+				<p><strong>Some need their own registry.</strong> Cursor looks for a different file, in a different place, in a different shape — <code>.cursor-plugin/marketplace.json</code>. Codex reads the Claude catalog but skips its GitHub-hosted entries, and prefers <code>.agents/plugins/marketplace.json</code> when it exists. The plugin content is identical; only the index differs. So you commit a second (and third) registry describing the same plugins.</p>
+
+				<p><strong>Some install portable plugins.</strong> VS Code, Kiro and Antigravity read plugins that follow the Agent Plugins standard: a root <code>plugin.json</code>, <code>skills/</code> and <code>mcp.json</code>. Only skills and MCP servers are portable today; commands, subagents and hooks are not.</p>
 
 				<p><strong>Some have no marketplace concept at all.</strong> Windsurf reads <code>.windsurf/rules/</code> and <code>.windsurf/workflows/</code>; OpenCode reads <code>.opencode/skills/</code> (and, helpfully, <code>.claude/skills/</code>). These are local directories in the developer's own project — not something they can subscribe to. For those agents, "installing" means copying files into the consumer's workspace, which is a genuinely different model from publishing a catalog.</p>
 
@@ -298,7 +300,7 @@ git push</code></pre>
 					</details>
 					<details>
 						<summary>Can one marketplace serve several agents?<span class="faq-chev" aria-hidden="true"></span></summary>
-						<p>Yes, and that is the point of keeping a canonical catalog: the plugin content under <code>plugins/</code> is shared, and each agent's index is derived from it. Claude Code and GitHub Copilot read the canonical catalog directly; Codex and Cursor install from a generated registry. Agents with no marketplace concept — Windsurf, OpenCode, Kiro — cannot subscribe to a catalog at all today.</p>
+						<p>Yes, and that is the point of keeping a canonical catalog: the plugin content under <code>plugins/</code> is shared, and each agent's index is derived from it. Claude Code, GitHub Copilot and OpenAI Codex read the canonical catalog directly; Cursor installs from a generated registry; VS Code, Kiro and Antigravity install portable Agent Plugins. Agents with no marketplace concept — Windsurf, OpenCode — cannot subscribe to a catalog at all today.</p>
 					</details>
 					<details>
 						<summary>How do teams get plugins automatically?<span class="faq-chev" aria-hidden="true"></span></summary>
