@@ -99,6 +99,11 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Does agmk follow the Agent Plugins standard?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Yes, version 1.0.0. The skill and mcp templates write a root plugin.json and mcp.json next to the Claude Code files, and agmk validate checks them offline: the schemas published on agent-plugins.org (embedded in the package), the rules beyond the schemas (one-token MCP commands, paths that stay inside the plugin, https URLs without credentials, no secrets in headers or env), and every skill against the Agent Skills specification. agmk's own CI installs a generated marketplace with Claude Code, Copilot CLI and Codex CLI, and validates the portable plugins with the published schemas and the Agent Skills reference validator." }
+			},
+			{
+				"@type": "Question",
 				"name": "I created my marketplace with an older agmk. How do I upgrade it?",
 				"acceptedAnswer": { "@type": "Answer", "text": "Run npx @agmkit/cli@latest repair to see what is wrong, then repair --apply and review the git diff. agmk repair fixes what agmk 0.10 and earlier generated wrong — invalid plugin.json files and frontmatters, non-executable hook scripts, a CI calling a package that does not exist, catalog keys that break Copilot — with deterministic rules, no network and no LLM." }
 			},
@@ -499,7 +504,7 @@
 					<article class="duo-card reveal">
 						<span class="duo-dot duo-dot-green" aria-hidden="true"></span>
 						<h3>Portable — Agent Plugins 1.0</h3>
-						<p><strong>VS Code</strong>, <strong>Kiro</strong> and <strong>Antigravity</strong> install plugins that follow the <a href="https://github.com/agentplugins/agent-plugins-spec" target="_blank" rel="noopener">Agent Plugins</a> standard. The <code>skill</code> and <code>mcp</code> templates add a root <code>plugin.json</code> (and <code>mcp.json</code>) next to the Claude Code files.</p>
+						<p><strong>VS Code</strong>, <strong>Kiro</strong> and <strong>Antigravity</strong> install plugins that follow the <a href="https://github.com/agentplugins/agent-plugins-spec" target="_blank" rel="noopener">Agent Plugins</a> standard. The <code>skill</code> and <code>mcp</code> templates add a root <code>plugin.json</code> (and <code>mcp.json</code>) next to the Claude Code files, checked offline against the published schemas and the Agent Skills specification.</p>
 					</article>
 					<article class="duo-card duo-card-muted reveal">
 						<span class="duo-dot duo-dot-amber" aria-hidden="true"></span>
@@ -647,6 +652,10 @@
 					<details>
 						<summary>How do consumers install my plugins?<span class="faq-chev" aria-hidden="true"></span></summary>
 						<p>With their agent's own command. Claude Code: <code>/plugin marketplace add owner/repo</code> then <code>/plugin install name@marketplace</code>. GitHub Copilot: <code>copilot plugin marketplace add</code>, then <code>copilot plugin install</code>. OpenAI Codex: <code>codex plugin marketplace add</code>, then <code>/plugins</code> or <code>codex plugin add name@marketplace</code>. Cursor: add the repository as a Team Marketplace, or clone it into <code>~/.cursor/plugins/local</code>. VS Code, Kiro and Antigravity: install a portable plugin from the client.</p>
+					</details>
+					<details>
+						<summary>Does agmk follow the Agent Plugins standard?<span class="faq-chev" aria-hidden="true"></span></summary>
+						<p>Yes, version 1.0.0. The <code>skill</code> and <code>mcp</code> templates write a root <code>plugin.json</code> and <code>mcp.json</code> next to the Claude Code files, and <code>agmk validate</code> checks them offline: the schemas published on <a href="https://agent-plugins.org/" target="_blank" rel="noopener">agent-plugins.org</a> (embedded in the package), the rules beyond the schemas (one-token MCP commands, paths that stay inside the plugin, https URLs without credentials, no secrets in headers or env), and every skill against the <a href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills</a> specification. agmk's own CI installs a generated marketplace with Claude Code, Copilot CLI and Codex CLI, and validates the portable plugins with the published schemas and the Agent Skills reference validator.</p>
 					</details>
 					<details>
 						<summary>I created my marketplace with an older agmk. How do I upgrade it?<span class="faq-chev" aria-hidden="true"></span></summary>

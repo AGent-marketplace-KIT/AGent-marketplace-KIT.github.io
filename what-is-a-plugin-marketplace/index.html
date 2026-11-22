@@ -246,7 +246,7 @@
 
 				<p><strong>Some need their own registry.</strong> Cursor looks for a different file, in a different place, in a different shape — <code>.cursor-plugin/marketplace.json</code>. Codex reads the Claude catalog but skips its GitHub-hosted entries, and prefers <code>.agents/plugins/marketplace.json</code> when it exists. The plugin content is identical; only the index differs. So you commit a second (and third) registry describing the same plugins.</p>
 
-				<p><strong>Some install portable plugins.</strong> VS Code, Kiro and Antigravity read plugins that follow the Agent Plugins standard: a root <code>plugin.json</code>, <code>skills/</code> and <code>mcp.json</code>. Only skills and MCP servers are portable today; commands, subagents and hooks are not.</p>
+				<p><strong>Some install portable plugins.</strong> VS Code, Kiro and Antigravity read plugins that follow the Agent Plugins standard: a root <code>plugin.json</code>, <code>skills/</code> and <code>mcp.json</code>. Cursor, GitHub Copilot and Codex load them too (see the <a href="https://agent-plugins.org/compatible-clients" target="_blank" rel="noopener">compatible clients</a>). Only skills and MCP servers are portable today; commands, subagents and hooks are not.</p>
 
 				<p><strong>Some have no marketplace concept at all.</strong> Windsurf reads <code>.windsurf/rules/</code> and <code>.windsurf/workflows/</code>; OpenCode reads <code>.opencode/skills/</code> (and, helpfully, <code>.claude/skills/</code>). These are local directories in the developer's own project — not something they can subscribe to. For those agents, "installing" means copying files into the consumer's workspace, which is a genuinely different model from publishing a catalog.</p>
 
